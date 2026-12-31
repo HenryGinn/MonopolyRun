@@ -6,7 +6,7 @@ In this section we focus on how to encode the fact that our variables represent 
 \subsection{How to Reach Vertices}
 \label{sec:HowToReachVertices}
 
-With the constraints considered so far, the solution would say that all vertices are visited and none of the edges are used. We must encode the fact that we cannot teleport to the different vertices. This is done with two constraints for each vertex. The first says that for a vertex to be included, it must have at least one edge entering it. Similarly, the second says that for a vertex to be included, it must have at least one edge exiting it. These are given by~\eqref{eqn:MustEnterVertices} and~\eqref{eqn:MustExitVertices} respectively and are of the same form as the constraints in~\ref{sec:SquaresVsPlaces}.
+With the constraints considered so far, the solution would say that all vertices are visited and none of the edges are used. We must encode the fact that we cannot teleport to the different vertices. This is done with two constraints for each vertex. The first says that for a vertex to be included, it must have at least one edge entering it. Similarly, the second says that for a vertex to be included, it must have at least one edge exiting it. These are given by~\eqref{eqn:MustEnterVertices} and~\eqref{eqn:MustExitVertices} respectively and are of the same form as the constraints in section~\ref{sec:SquaresVsPlaces}.
 \begin{subequations}
 	\begin{align}
 		v_j - \sum_i e_{ij} &\le 0
@@ -50,11 +50,11 @@ We define $N$ to be the total number of vertices and note that this is larger th
 	\begin{align}
 		p_{ij} - (N - 1)e_{ij} &\le 0
 		\label{eqn:PhantomQuantityNoFlow} \\
-		\left( \sum_j p_{ij} - p_{ji} \right) + v_i &\le 0
+		\left( \sum_{j \ne \text{Source}} p_{ij} - p_{ji} \right) + v_i &\le 0
 		\label{eqn:PhantomQuantityAbsorbed}
 	\end{align}
 \end{subequations}
 
-We note that we must exclude one vertex from~\eqref{eqn:PhantomQuantityAbsorbed} as otherwise the phantom flow would be constrained to always be $0$. The special excluded vertex is allowed to have more of the phantom quantity flow out of it than into it and therefore provies the source of the flow. As edges that allow flow must be included and loops that do not contain the source cannot exist, the solution is constrained to include the source vertex. We therefore choose the source vertex to be Metropolis.
+We note that we must exclude one vertex from~\eqref{eqn:PhantomQuantityAbsorbed} as otherwise the phantom flow would be constrained to always be 0. The special excluded vertex is allowed to have more of the phantom quantity flow out of it than into it and therefore provides the source of the flow. As edges that allow flow must be included and loops that do not contain the source cannot exist, the solution is constrained to include the source vertex. We therefore choose the source vertex to be Metropolis.
 
 An alternative approach is to not impose connectivity constraints at all. Instead the problem is solved and we check if the result is connected. If it is then we are done, if otherwise then we add a constraint that rules out that solution and then run the solver again. We can rule out all invalid loops that occur by demanding that the sum of all edge indicators (in both directions) in a loop is one less than the number of edges in the loop. This approach is expected to be better if a warm start is used when solving the integer programming problems\footnote{This is where the solver remembers the computations it did to arrive at a solution so that when more constraints are added it has a good starting point.}. If this approach is used then the solution needs to be explicitly constrained to pass through Metropolis.

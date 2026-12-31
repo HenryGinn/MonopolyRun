@@ -114,22 +114,22 @@ Speed (m/s),Order ID,Place
 0.9,13,Emily Davison
 0.9,14,The Rig Gym
 0.9,15,Metropolis
-1.0,0,Metropolis
-1.0,1,Epsom High Street
-1.0,2,Bodhi Eden
-1.0,3,Coffee
-1.0,4,The Rig Gym
-1.0,5,Police Station
-1.0,6,Fire Station
-1.0,7,Burgh Heath Road
-1.0,8,The Rising Sun
-1.0,9,Epsom Hospital South
-1.0,10,Le Spectre De La Rose
-1.0,11,Evocation of Speed
-1.0,12,Emily Davison
-1.0,13,Kebab Shop
-1.0,14,Chinese Restaurant
-1.0,15,Metropolis
+1,0,Metropolis
+1,1,Epsom High Street
+1,2,Bodhi Eden
+1,3,Coffee
+1,4,The Rig Gym
+1,5,Police Station
+1,6,Fire Station
+1,7,Burgh Heath Road
+1,8,The Rising Sun
+1,9,Epsom Hospital South
+1,10,Le Spectre De La Rose
+1,11,Evocation of Speed
+1,12,Emily Davison
+1,13,Kebab Shop
+1,14,Chinese Restaurant
+1,15,Metropolis
 1.1,0,Metropolis
 1.1,1,Chinese Restaurant
 1.1,2,Kebab Shop
@@ -314,27 +314,27 @@ Speed (m/s),Order ID,Place
 1.9,19,Kebab Shop
 1.9,20,Chinese Restaurant
 1.9,21,Metropolis
-2.0,0,Metropolis
-2.0,1,Kebab Shop
-2.0,2,Emily Davison
-2.0,3,Evocation of Speed
-2.0,4,Epsom Hospital South
-2.0,5,Le Spectre De La Rose
-2.0,6,Police Station
-2.0,7,Fire Station
-2.0,8,Burgh Heath Road
-2.0,9,Epsom College South
-2.0,10,Epsom Golf Club
-2.0,11,Water Works
-2.0,12,Gas Works
-2.0,13,Rainbow
-2.0,14,Lane Theatre Art College
-2.0,15,Road Works
-2.0,16,Bodhi Eden
-2.0,17,Coffee
-2.0,18,Epsom High Street
-2.0,19,Chinese Restaurant
-2.0,20,Metropolis
+2,0,Metropolis
+2,1,Kebab Shop
+2,2,Emily Davison
+2,3,Evocation of Speed
+2,4,Epsom Hospital South
+2,5,Le Spectre De La Rose
+2,6,Police Station
+2,7,Fire Station
+2,8,Burgh Heath Road
+2,9,Epsom College South
+2,10,Epsom Golf Club
+2,11,Water Works
+2,12,Gas Works
+2,13,Rainbow
+2,14,Lane Theatre Art College
+2,15,Road Works
+2,16,Bodhi Eden
+2,17,Coffee
+2,18,Epsom High Street
+2,19,Chinese Restaurant
+2,20,Metropolis
 2.1,0,Metropolis
 2.1,1,Emily Davison
 2.1,2,Evocation of Speed
@@ -543,31 +543,31 @@ Speed (m/s),Order ID,Place
 2.9,20,Evocation of Speed
 2.9,21,Emily Davison
 2.9,22,Metropolis
-3.0,0,Metropolis
-3.0,1,Chinese Restaurant
-3.0,2,Kebab Shop
-3.0,3,Emily Davison
-3.0,4,Evocation of Speed
-3.0,5,Le Spectre De La Rose
-3.0,6,Epsom Hospital North
-3.0,7,Wilmerhatch Lane
-3.0,8,The Rising Sun
-3.0,9,Burgh Heath Road
-3.0,10,Epsom College South
-3.0,11,Epsom Golf Club
-3.0,12,Higher Green South
-3.0,13,Nescot College
-3.0,14,Water Works
-3.0,15,Gas Works
-3.0,16,Rainbow
-3.0,17,Lane Theatre Art College
-3.0,18,Road Works
-3.0,19,Fire Station
-3.0,20,Police Station
-3.0,21,Coffee
-3.0,22,Bodhi Eden
-3.0,23,Epsom High Street
-3.0,24,Metropolis
+3,0,Metropolis
+3,1,Chinese Restaurant
+3,2,Kebab Shop
+3,3,Emily Davison
+3,4,Evocation of Speed
+3,5,Le Spectre De La Rose
+3,6,Epsom Hospital North
+3,7,Wilmerhatch Lane
+3,8,The Rising Sun
+3,9,Burgh Heath Road
+3,10,Epsom College South
+3,11,Epsom Golf Club
+3,12,Higher Green South
+3,13,Nescot College
+3,14,Water Works
+3,15,Gas Works
+3,16,Rainbow
+3,17,Lane Theatre Art College
+3,18,Road Works
+3,19,Fire Station
+3,20,Police Station
+3,21,Coffee
+3,22,Bodhi Eden
+3,23,Epsom High Street
+3,24,Metropolis
 3.1,0,Metropolis
 3.1,1,Epsom High Street
 3.1,2,Bodhi Eden
@@ -814,34 +814,34 @@ Speed (m/s),Order ID,Place
 3.9,25,Bodhi Eden
 3.9,26,Epsom High Street
 3.9,27,Metropolis
-4.0,0,Metropolis
-4.0,1,Chinese Restaurant
-4.0,2,Kebab Shop
-4.0,3,Emily Davison
-4.0,4,Evocation of Speed
-4.0,5,The Cricketers Inn
-4.0,6,Wilmerhatch Lane
-4.0,7,Epsom Hospital North
-4.0,8,The Grumpy Mole
-4.0,9,Le Spectre De La Rose
-4.0,10,Police Station
-4.0,11,Fire Station
-4.0,12,The Rising Sun
-4.0,13,Burgh Heath Road
-4.0,14,Epsom College South
-4.0,15,Epsom Golf Club
-4.0,16,Higher Green South
-4.0,17,Nescot College
-4.0,18,Ewell Village South
-4.0,19,Water Works
-4.0,20,Rainbow
-4.0,21,Gas Works
-4.0,22,Lane Theatre Art College
-4.0,23,Road Works
-4.0,24,Coffee
-4.0,25,Bodhi Eden
-4.0,26,Epsom High Street
-4.0,27,Metropolis
+4,0,Metropolis
+4,1,Chinese Restaurant
+4,2,Kebab Shop
+4,3,Emily Davison
+4,4,Evocation of Speed
+4,5,The Cricketers Inn
+4,6,Wilmerhatch Lane
+4,7,Epsom Hospital North
+4,8,The Grumpy Mole
+4,9,Le Spectre De La Rose
+4,10,Police Station
+4,11,Fire Station
+4,12,The Rising Sun
+4,13,Burgh Heath Road
+4,14,Epsom College South
+4,15,Epsom Golf Club
+4,16,Higher Green South
+4,17,Nescot College
+4,18,Ewell Village South
+4,19,Water Works
+4,20,Rainbow
+4,21,Gas Works
+4,22,Lane Theatre Art College
+4,23,Road Works
+4,24,Coffee
+4,25,Bodhi Eden
+4,26,Epsom High Street
+4,27,Metropolis
 4.1,0,Metropolis
 4.1,1,Epsom High Street
 4.1,2,Bodhi Eden
@@ -1123,148 +1123,3 @@ Speed (m/s),Order ID,Place
 4.7,27,Epsom High Street
 4.7,28,Metropolis
 4.7,28,Metropolis
-4.8,0,Metropolis
-4.8,0,Metropolis
-4.8,1,Kebab Shop
-4.8,1,Kebab Shop
-4.8,2,Epsom High Street
-4.8,2,Epsom High Street
-4.8,3,Coffee
-4.8,3,Coffee
-4.8,4,Bodhi Eden
-4.8,4,Bodhi Eden
-4.8,5,Road Works
-4.8,5,Road Works
-4.8,6,Laine Theatre Art College
-4.8,6,Laine Theatre Art College
-4.8,7,Rainbow
-4.8,7,Rainbow
-4.8,8,Gas Works
-4.8,8,Gas Works
-4.8,9,Water Works
-4.8,9,Water Works
-4.8,10,Ewell Village North
-4.8,10,Ewell Village North
-4.8,11,Stoneleigh Broadway
-4.8,11,Stoneleigh Broadway
-4.8,12,Nescot College
-4.8,12,Nescot College
-4.8,13,Higher Green South
-4.8,13,Higher Green South
-4.8,14,Epsom Golf Club
-4.8,14,Epsom Golf Club
-4.8,15,Epsom College South
-4.8,15,Epsom College South
-4.8,16,Burgh Heath Road
-4.8,16,Burgh Heath Road
-4.8,17,The Rising Sun
-4.8,17,The Rising Sun
-4.8,18,Fire Station
-4.8,18,Fire Station
-4.8,19,Police Station
-4.8,19,Police Station
-4.8,20,Le Spectre De La Rose
-4.8,20,Le Spectre De La Rose
-4.8,21,The Grumpy Mole
-4.8,21,The Grumpy Mole
-4.8,22,Epsom Hospital North
-4.8,22,Epsom Hospital North
-4.8,23,Wilmerhatch Lane
-4.8,23,Wilmerhatch Lane
-4.8,24,The Cricketers Inn
-4.8,24,The Cricketers Inn
-4.8,25,Evocation of Speed
-4.8,25,Evocation of Speed
-4.8,26,Emily Davison
-4.8,26,Emily Davison
-4.8,27,Chinese Restaurant
-4.8,27,Chinese Restaurant
-4.8,28,Metropolis
-4.8,28,Metropolis
-4.9,0,Metropolis
-4.9,0,Metropolis
-4.9,1,Emily Davison
-4.9,1,Emily Davison
-4.9,2,Evocation of Speed
-4.9,2,Evocation of Speed
-4.9,3,The Cricketers Inn
-4.9,3,The Cricketers Inn
-4.9,4,Wilmerhatch Lane
-4.9,4,Wilmerhatch Lane
-4.9,5,Epsom Hospital North
-4.9,5,Epsom Hospital North
-4.9,6,The Grumpy Mole
-4.9,6,The Grumpy Mole
-4.9,7,Le Spectre De La Rose
-4.9,7,Le Spectre De La Rose
-4.9,8,Police Station
-4.9,8,Police Station
-4.9,9,Fire Station
-4.9,9,Fire Station
-4.9,10,The Rising Sun
-4.9,10,The Rising Sun
-4.9,11,Burgh Heath Road
-4.9,11,Burgh Heath Road
-4.9,12,Epsom College South
-4.9,12,Epsom College South
-4.9,13,Epsom Golf Club
-4.9,13,Epsom Golf Club
-4.9,14,Higher Green South
-4.9,14,Higher Green South
-4.9,15,Nescot College
-4.9,15,Nescot College
-4.9,16,Stoneleigh Broadway
-4.9,16,Stoneleigh Broadway
-4.9,17,Ewell Village South
-4.9,17,Ewell Village South
-4.9,18,Water Works
-4.9,18,Water Works
-4.9,19,Rainbow
-4.9,19,Rainbow
-4.9,20,Gas Works
-4.9,20,Gas Works
-4.9,21,Laine Theatre Art College
-4.9,21,Laine Theatre Art College
-4.9,22,Road Works
-4.9,22,Road Works
-4.9,23,Bodhi Eden
-4.9,23,Bodhi Eden
-4.9,24,Coffee
-4.9,24,Coffee
-4.9,25,Epsom High Street
-4.9,25,Epsom High Street
-4.9,26,Kebab Shop
-4.9,26,Kebab Shop
-4.9,27,Chinese Restaurant
-4.9,27,Chinese Restaurant
-4.9,28,Metropolis
-4.9,28,Metropolis
-5.0,0,Metropolis
-5.0,1,Emily Davison
-5.0,2,Evocation of Speed
-5.0,3,The Cricketers Inn
-5.0,4,Wilmerhatch Lane
-5.0,5,Epsom Hospital North
-5.0,6,The Grumpy Mole
-5.0,7,Le Spectre De La Rose
-5.0,8,Police Station
-5.0,9,Fire Station
-5.0,10,The Rising Sun
-5.0,11,Burgh Heath Road
-5.0,12,Epsom College South
-5.0,13,Epsom Golf Club
-5.0,14,Higher Green South
-5.0,15,Nescot College
-5.0,16,Stoneleigh Broadway
-5.0,17,Ewell Village North
-5.0,18,Water Works
-5.0,19,Gas Works
-5.0,20,Rainbow
-5.0,21,Laine Theatre Art College
-5.0,22,Road Works
-5.0,23,Coffee
-5.0,24,Bodhi Eden
-5.0,25,Epsom High Street
-5.0,26,Kebab Shop
-5.0,27,Chinese Restaurant
-5.0,28,Metropolis

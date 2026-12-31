@@ -8,30 +8,43 @@ from monopoly import Monopoly
 
 def main(argv=None):
     args = parse_args(argv)
+
     monopoly = Monopoly(args.name)
     monopoly.setup()
     monopoly.load()
+
     speeds = get_speeds(args, monopoly)
     make_maps(monopoly, speeds)
 
+
 def parse_args(argv):
     parser = argparse.ArgumentParser()
-    parser.add_argument("name", type=str, help="Board to be displayed")
-    parser.add_argument("speed", type=float, nargs="?", default=None, help=
-                        "Speed of runners. If left blank, processes all speeds.")
-    args = parser.parse_args(argv)
-    return args
+    parser.add_argument(
+        "name",
+        type=str,
+        help="Board to be displayed"
+    )
+    parser.add_argument(
+        "speed",
+        type=float,
+        nargs="?",
+        default=None,
+        help="Speed of runners. If left blank, processes all speeds."
+    )
+
+    return parser.parse_args(argv)
+
 
 def get_speeds(args, monopoly):
     if args.speed is None:
-        speeds = monopoly.solutions.index
-    else:
-        speeds = [args.speed]
-    return speeds
+        return monopoly.solutions["Speed (m/s)"].values
+    return [args.speed]
+
 
 def make_maps(monopoly, speeds):
     for speed in speeds:
         make_map(monopoly, speed)
+
 
 # Modify url line as the file is embedded in the html.
 # We also use a smaller pmtiles to keep file sizes down.

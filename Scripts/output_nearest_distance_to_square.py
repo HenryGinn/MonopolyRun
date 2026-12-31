@@ -1,5 +1,3 @@
-import os
-
 import pandas as pd
 
 from monopoly import Monopoly
@@ -24,9 +22,7 @@ def save_minimum_distance_to_nearest_place(name):
         .reset_index(drop=True)
         .sort_values("Weight"))
 
-    path = os.path.join(
-        monopoly.output_path,
-        "MinimumDistanceToNearestPlace.csv")
+    path = monopoly.output_path / "MinimumDistanceToNearestPlace.csv"
     df.to_csv(path, index=False)
     
 

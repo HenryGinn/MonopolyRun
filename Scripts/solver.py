@@ -1,6 +1,5 @@
 from itertools import permutations
 import json
-import os
 import random
 import time
 
@@ -22,10 +21,8 @@ class Solver():
         self.set_paths()
 
     def set_paths(self):
-        self.constraints_path = os.path.join(
-            self.monopoly.data_path, "Constraints.csv")
-        self.solution_path = os.path.join(
-            self.monopoly.data_path, "Solution.csv")
+        self.constraints_path = self.monopoly.data_path / "Constraints.csv"
+        self.solution_path = self.monopoly.data_path / "Solution.csv"
 
     def reset(self):
         self.set_edge_weight()

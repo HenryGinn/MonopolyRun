@@ -1,5 +1,6 @@
 import json
-import os
+from pathlib import Path
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -36,30 +37,30 @@ class Monopoly():
             self.create_output_folder()
 
     def set_main_paths(self):
-        self.base_path = os.path.dirname(os.path.dirname(__file__))
-        self.source_path = os.path.join(self.base_path, "Sources")
-        self.style_path = os.path.join(self.source_path, "style.json")
-        self.region_path = os.path.join(self.source_path, "region.json")
-        self.base_output_path = os.path.join(self.base_path, "Output")
-        self.elevation_path = os.path.join(self.source_path, "Elevation.tif")
+        self.base_path = Path(__file__).resolve().parent.parent
+        self.source_path = self.base_path / "Sources"
+        self.style_path = self.source_path / "style.json"
+        self.region_path = self.source_path / "region.json"
+        self.base_output_path = self.base_path / "Output"
+        self.elevation_path = self.source_path / "Elevation.tif"
 
     def set_source_paths(self):
-        self.data_path = os.path.join(self.base_path, "Data", self.name)
-        self.places_path = os.path.join(self.data_path, "Places.csv")
-        self.places_source_path = os.path.join(self.data_path, "PlacesSource.csv")
-        self.groups_path = os.path.join(self.data_path, "Groups.csv")
-        self.routes_path = os.path.join(self.data_path, "Routes.json")
+        self.data_path = self.base_path / "Data" / self.name
+        self.places_path = self.data_path / "Places.csv"
+        self.places_source_path = self.data_path / "PlacesSource.csv"
+        self.groups_path = self.data_path / "Groups.csv"
+        self.routes_path = self.data_path / "Routes.json"
 
     def set_output_paths(self):
-            self.output_path = os.path.join(self.base_output_path, self.name)
-            self.indicators_path = os.path.join(self.output_path, "Indicators.csv")
-            self.solutions_path = os.path.join(self.output_path, "Solutions.csv")
-            self.solution_routes_path = os.path.join(self.output_path, "Routes.csv")
+        self.output_path = self.base_output_path / self.name
+        self.indicators_path = self.output_path / "Indicators.csv"
+        self.solutions_path = self.output_path / "Solutions.csv"
+        self.solution_routes_path = self.output_path / "Routes.csv"
 
     def create_output_folder(self):
-        if not os.path.exists(self.output_path):
+        if not self.output_path.exists():
             if self.name is not None:
-                os.mkdir(self.output_path)
+                self.output_path.mkdir()
 
     def setup(self):
         self.setup_graph()
@@ -85,7 +86,7 @@ class Monopoly():
         self.graph = Graph(self)
 
     def set_routes(self):
-        if os.path.exists(self.routes_path):
+        if self.routes_path.exists():
             self.load_routes()
         else:
             self.graph.construct_routes()
@@ -97,9 +98,6 @@ class Monopoly():
     def load_style(self):
         with open(self.style_path) as file:
             self.style = json.load(file)
-
-    def draw(self):
-        self.graph.draw()
 
 
     # Solver
@@ -129,6 +127,9 @@ class Monopoly():
     def run(self):
         self.server.run()
 
+    def draw(self):
+        self.graph.draw()
+
 
     # Output
 
@@ -147,12 +148,19 @@ class Monopoly():
         self.add_route_to_output()
 
     def add_route_to_output(self):
+        self.drop_existing_route()
         route = self.graph.routes_vertices[0]
         route = pd.DataFrame({
             "Speed (m/s)": np.ones(len(route))*self.speed,
             "Order ID": np.arange(len(route)),
             "Place": route})
         self.solution_routes = pd.concat((self.solution_routes, route))
+
+    def drop_existing_route(self):
+        self.solution_routes.drop(
+            self.solution_routes["Speed (m/s)"] == self.speed,
+            inplace=True,
+            errors='ignore')
 
     def save(self):
         self.indicators.to_csv(self.indicators_path)
@@ -164,10 +172,28 @@ class Monopoly():
             ).to_csv(self.solution_routes_path, index=False)
 
     def load(self):
-        self.indicators = pd.read_csv(self.indicators_path, index_col=["Type", "Item"])
-        self.indicators.columns = self.indicators.columns.astype("float64")
-        self.solutions = pd.read_csv(self.solutions_path)
-        self.solution_routes = pd.read_csv(self.solution_routes_path)
+        self.load_indicators()
+        self.load_solutions()
+        self.load_solution_routes()
+
+    def load_indicators(self):
+        try:
+            self.indicators = pd.read_csv(self.indicators_path, index_col=["Type", "Item"])
+            self.indicators.columns = self.indicators.columns.astype("float64")
+        except:
+            warnings.warn(f"Could not load Indicators.csv for {self.name}")
+
+    def load_solutions(self):
+        try:
+            self.solutions = pd.read_csv(self.solutions_path)
+        except:
+            warnings.warn(f"Could not load Solutions.csv for {self.name}")
+
+    def load_solution_routes(self):
+        try:
+            self.solution_routes = pd.read_csv(self.solution_routes_path)
+        except:
+            warnings.warn(f"Could not load Routes.csv for {self.name}")
 
     def set_solution(self, speed):
         self.speed = speed

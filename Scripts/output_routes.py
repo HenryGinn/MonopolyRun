@@ -5,7 +5,6 @@ with places labelled.
 """
 
 import argparse
-import os
 
 import numpy as np
 import pandas as pd
@@ -18,32 +17,35 @@ class PlottedRoute():
     label_distance_from_point = 0.025
     labels_too_close_threshold = 0.04
 
-    def __init__(self, name):
+    def __init__(self, name, speed):
         self.monopoly = Monopoly(name)
         self.monopoly.setup()
         self.monopoly.load()
+        self.set_speeds(speed)
         self.set_paths()
         self.set_id_lookup()
         self.set_label_placement_tools()
         self.set_cluster()
+
+    def set_speeds(self, speed):
+        if speed is None:
+            self.speeds = self.monopoly.solutions["Speed (m/s)"].values
+        else:
+            self.speeds = [speed]
 
     def set_paths(self):
         self.set_routes_path()
         self.set_places_path()
 
     def set_routes_path(self):
-        self.routes_path = os.path.join(
-            self.monopoly.output_path,
-            "PlottingEdges")
-        if not os.path.exists(self.routes_path):
-            os.mkdir(self.routes_path)
+        self.routes_path = self.monopoly.output_path / "PlottingEdges"
+        if not self.routes_path.exists():
+            self.routes_path.mkdir()
 
     def set_places_path(self):
-        self.places_path = os.path.join(
-            self.monopoly.output_path,
-            "PlottingPlaces")
-        if not os.path.exists(self.places_path):
-            os.mkdir(self.places_path)
+        self.places_path = self.monopoly.output_path /"PlottingPlaces"
+        if not self.places_path.exists():
+            self.places_path.mkdir()
 
     def set_id_lookup(self):
         self.id_lookup = dict(zip(*[
@@ -68,7 +70,7 @@ class PlottedRoute():
 
 
     def generate_routes(self):
-        for speed in self.monopoly.solutions["Speed (m/s)"].values:
+        for speed in self.speeds:
             self.set_route(speed)
 
     def set_route(self, speed):
@@ -83,8 +85,8 @@ class PlottedRoute():
 
     def set_speed_paths(self, speed):
         speed_str = str(speed).replace(".", "_")
-        self.route_path = os.path.join(self.routes_path, f"{speed_str}.csv")
-        self.place_path = os.path.join(self.places_path, f"{speed_str}.csv")
+        self.route_path = self.routes_path / f"{speed_str}.csv"
+        self.place_path = self.places_path / f"{speed_str}.csv"
 
     def set_coordinates(self):
         self.monopoly.graph.set_routes_vertices()
@@ -146,7 +148,7 @@ class PlottedRoute():
         distances = np.linalg.norm(differences, axis=2)
         np.fill_diagonal(distances, np.inf)
         min_distances = distances.min(axis=1)
-        self.label_indexes = min_distances <= self.label_distance_from_point * 0.8
+        self.label_indexes = (min_distances <= self.label_distance_from_point * 0.8)
         self.vertices.loc[self.vertices.index[self.label_indexes], "Label"] = ""
 
     def remove_overlapping_labels(self):
@@ -161,7 +163,7 @@ class PlottedRoute():
         distances = np.linalg.norm(differences, axis=2)
         np.fill_diagonal(distances, np.inf)
         # Remove labels that were already removed in the previous step.
-        for index in self.label_indexes:
+        for index in np.nonzero(self.label_indexes):
             distances[index, :] = np.inf
             distances[:, index] = np.inf
         return distances
@@ -199,8 +201,9 @@ class PlottedRoute():
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("name", type=str, help="Board to be displayed")
+    parser.add_argument("--speed", type=float, default=None, help="Speed. Leave blank to generate all")
     args = parser.parse_args(argv)
-    route = PlottedRoute(args.name)
+    route = PlottedRoute(args.name, args.speed)
     route.generate_routes()
 
 

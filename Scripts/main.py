@@ -6,9 +6,10 @@ import pandas as pd
 from monopoly import Monopoly
 
 
-monopoly = Monopoly("2026")
+monopoly = Monopoly("2025")
 monopoly.setup()
 monopoly.load()
-monopoly.set_solution(3.2)
+monopoly.set_solution(8.0)
 monopoly.draw()
-#monopoly.run()
+monopoly.setup_server()
+monopoly.run()

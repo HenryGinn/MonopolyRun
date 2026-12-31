@@ -3,7 +3,6 @@ This script generates a style.json file for MapLibre.
 """
 
 import json
-import os
 
 import pandas as pd
 
@@ -22,9 +21,9 @@ monopoly.graph.load_groups()
 # Layers.csv defines colours, sizes, and other necessary metadata for
 # each of the different mapping layers.
 
-style_path = os.path.join(monopoly.source_path, "style.json")
-layers_path = os.path.join(monopoly.source_path, "Layers.csv")
-items_path = os.path.join(monopoly.source_path, "Items.csv")
+style_path = monopoly.source_path / "style.json"
+layers_path = monopoly.source_path / "Layers.csv"
+items_path = monopoly.source_path / "Items.csv"
 
 layers = pd.read_csv(layers_path, index_col=0)
 items = pd.read_csv(items_path, index_col=0)

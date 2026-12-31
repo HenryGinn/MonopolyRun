@@ -1,5 +1,3 @@
-import os
-
 from hgutilities.utils import json
 import osmnx as ox
 import networkx as nx
@@ -70,7 +68,7 @@ class Graph():
         self.monopoly.places = self.places
 
     def set_places(self):
-        if os.path.exists(self.monopoly.places_path):
+        if self.monopoly.places_path.exists():
             self.places = pd.read_csv(self.monopoly.places_path, index_col=0)
         else:
             self.generate_places()

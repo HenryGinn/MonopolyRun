@@ -4,8 +4,6 @@ those points that were achieved from the bonus for getting all squares
 within a group.
 """
 
-import os
-
 import pandas as pd
 
 from monopoly import Monopoly
@@ -24,6 +22,6 @@ def main(name):
     df["GroupFraction"] = df["GroupPoints"] / df["Points"]
     df = df.reset_index()
     df = df[["Points", "GroupFraction"]]
-    path = os.path.join(monopoly.output_path, "GroupProportion.csv")
+    path = monopoly.output_path / "GroupProportion.csv"
     df.to_csv(path, index=False)
 

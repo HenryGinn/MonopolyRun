@@ -1,5 +1,3 @@
-import os
-
 from flask import Flask, send_from_directory, jsonify
 import networkx as nx
 import osmnx as ox
@@ -15,7 +13,7 @@ class Server():
     def register_routes(self):
         self.app.add_url_rule("/", "home", self.home)
         self.app.add_url_rule("/<path:file>", "files", self.files)
-        self.app.add_url_rule("/style.json", "style", lambda: jsonify(self.monopoly.style))
+        self.app.add_url_rule("/style.json", "style", self.style)
 
     def home(self):
         return send_from_directory(self.monopoly.source_path, "index.html")
@@ -25,6 +23,9 @@ class Server():
             self.monopoly.source_path,
             file,
             mimetype="text/javascript" if file.endswith(".mjs") else None)
+
+    def style(self):
+        return jsonify(self.monopoly.style)
 
     def run(self):
         self.app.run(

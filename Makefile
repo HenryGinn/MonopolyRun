@@ -2,10 +2,11 @@ PYTHON := .venv/bin/python
 LATEX := lualatex
 BIBER := biber
 
-PAPER := Essay/MonopolyRun.pdf
+PAPER_DARK := Essay/MonopolyRun-Dark.pdf
+PAPER_LIGHT := Essay/MonopolyRun-Light.pdf
 
 .PHONY: all
-all: $(PAPER)
+all: $(PAPER_DARK) $(PAPER_LIGHT) $(MAPS)
 
 # ----------------------------------------------------------------------
 # Virtual environment
@@ -37,6 +38,21 @@ SETUP_OUTPUT_2026 := \
 
 ELEVATION_OUTPUT := Output/Elevation.csv
 
+SOLUTION_2025 := \
+	Output/2025/Solutions.csv \
+	Output/2025/Indicators.csv \
+	Output/2025/Routes.csv
+
+SOLUTION_2026 := \
+	Output/2026/Solutions.csv \
+	Output/2026/Indicators.csv \
+	Output/2026/Routes.csv
+
+SOLUTION_2026_S40 := \
+	Output/2026\ Stoneleigh\ 40/Solutions.csv \
+	Output/2026\ Stoneleigh\ 40/Indicators.csv \
+	Output/2026\ Stoneleigh\ 40/Routes.csv
+
 PLACES_2025_OUTPUT := Output/2025/Places.tex
 PLACES_2026_OUTPUT := Output/2026/Places.tex
 
@@ -64,40 +80,114 @@ Output/:
 $(SETUP_2025_STAMP): Scripts/setup.py | .venv/.installed
 	cd Scripts && ../$(PYTHON) setup.py "2025"
 	touch $@
+	cd ..
 
 $(SETUP_2026_STAMP): Scripts/setup.py | .venv/.installed
 	cd Scripts && ../$(PYTHON) setup.py "2026"
 	touch $@
+	cd ..
+
+$(SETUP_2026_S40_STAMP): Scripts/setup.py | .venv/.installed
+	cd Scripts && ../$(PYTHON) setup.py "2026 Stoneleigh 40"
+	touch $@
+	cd ..
 
 $(SETUP_OUTPUT_2025): $(SETUP_2025_STAMP)
 $(SETUP_OUTPUT_2026): $(SETUP_2026_STAMP)
+$(SETUP_OUTPUT_2026_S40): $(SETUP_2026_S40_STAMP)
+
+$(SOLUTION_2025_STAMP): Scripts/generate.py $(SETUP_OUTPUT_2025) | .venv/.installed
+	echo "This can take several hours - the results are tracked by Git."
+	cd Scripts && ../$(PYTHON) generate.py "2025"
+	touch $@
+	cd ..
+
+$(SOLUTION_2026_STAMP): Scripts/generate.py $(SETUP_OUTPUT_2026) | .venv/.installed
+	echo "This can take several hours - the results are tracked by Git."
+	cd Scripts && ../$(PYTHON) generate.py "2026"
+	touch $@
+	cd ..
+
+$(SOLUTION_2026_S40_STAMP): Scripts/generate.py $(SETUP_OUTPUT_2026_S40) | .venv/.installed
+	echo "This can take several hours - the results are tracked by Git."
+	cd Scripts && ../$(PYTHON) generate.py "2026 Stoneleigh 40"
+	touch $@
+	cd ..
+
+$(SOLUTION_OUTPUT_2025): $(SOLUTION_2025_STAMP)
+$(SOLUTION_OUTPUT_2026): $(SOLUTION_2026_STAMP)
+$(SOLUTION_OUTPUT_2026_S40): $(SOLUTION_2026_S40_STAMP)
 
 $(ELEVATION_OUTPUT): Scripts/output_elevation.py | Output/ .venv/.installed
 	cd Scripts && ../$(PYTHON) output_elevation.py
+	cd ..
 
-$(PLACES_2025_OUTPUT): Scripts/output_places.py $(SETUP_OUTPUT_2025) | .venv/.installed
+$(PLACES_2025_OUTPUT): Scripts/output_places.py $(SOLUTION_OUTPUT_2025) | .venv/.installed
 	cd Scripts && ../$(PYTHON) output_places.py "2025"
+	cd ..
 
-$(PLACES_2026_OUTPUT): Scripts/output_places.py $(SETUP_OUTPUT_2026) | .venv/.installed
+$(PLACES_2026_OUTPUT): Scripts/output_places.py $(SOLUTION_OUTPUT_2026) | .venv/.installed
 	cd Scripts && ../$(PYTHON) output_places.py "2026"
+	cd ..
 
-$(GROUPS_2025_OUTPUT): Scripts/output_groups.py $(SETUP_OUTPUT_2025) | .venv/.installed
+$(PLACES_2026_S40_OUTPUT): Scripts/output_places.py $(SOLUTION_OUTPUT_2026_S40) | .venv/.installed
+	cd Scripts && ../$(PYTHON) output_places.py "2026 Stoneleigh 40"
+	cd ..
+
+$(GROUPS_2025_OUTPUT): Scripts/output_groups.py $(SOLUTION_OUTPUT_2025) | .venv/.installed
 	cd Scripts && ../$(PYTHON) output_groups.py "2025"
+	cd ..
 
-$(GROUPS_2026_OUTPUT): Scripts/output_groups.py $(SETUP_OUTPUT_2026) | .venv/.installed
+$(GROUPS_2026_OUTPUT): Scripts/output_groups.py $(SOLUTION_OUTPUT_2026) | .venv/.installed
 	cd Scripts && ../$(PYTHON) output_groups.py "2026"
+	cd ..
 
-$(GROUP_PROPORTION_2025_OUTPUT): Scripts/output_group_proportion.py $(SETUP_OUTPUT) | .venv/.installed
+$(GROUPS_2026_S40_OUTPUT): Scripts/output_groups.py $(SOLUTION_OUTPUT_2026_S40) | .venv/.installed
+	cd Scripts && ../$(PYTHON) output_groups.py "2026 Stoneleigh 40"
+	cd ..
+
+$(GROUP_PROPORTION_2025_OUTPUT): Scripts/output_group_proportion.py $(SOLUTION_OUTPUT_2025) | .venv/.installed
 	cd Scripts && ../$(PYTHON) output_group_proportion.py "2025"
+	cd ..
 
-$(GROUP_PROPORTION_2026_OUTPUT): Scripts/output_group_proportion.py $(SETUP_OUTPUT) | .venv/.installed
+$(GROUP_PROPORTION_2026_OUTPUT): Scripts/output_group_proportion.py $(SOLUTION_OUTPUT_2026) | .venv/.installed
 	cd Scripts && ../$(PYTHON) output_group_proportion.py "2026"
+	cd ..
 
-$(ROUTES_2025_OUTPUT): Scripts/output_routes.py $(SETUP_OUTPUT) | .venv/.installed
+$(GROUP_PROPORTION_2026_S40_OUTPUT): Scripts/output_group_proportion.py $(SOLUTION_OUTPUT_2026_S40) | .venv/.installed
+	cd Scripts && ../$(PYTHON) output_group_proportion.py "2026 Stoneleigh 40"
+	cd ..
+
+$(ROUTES_2025_OUTPUT): Scripts/output_routes.py $(SOLUTION_OUTPUT_2025) | .venv/.installed
 	cd Scripts && ../$(PYTHON) output_routes.py "2025"
+	cd ..
 
-$(ROUTES_2026_OUTPUT): Scripts/output_routes.py $(SETUP_OUTPUT) | .venv/.installed
+$(ROUTES_2026_OUTPUT): Scripts/output_routes.py $(SOLUTION_OUTPUT_2026) | .venv/.installed
 	cd Scripts && ../$(PYTHON) output_routes.py "2026"
+	cd ..
+
+$(ROUTES_2026_OUTPUT): Scripts/output_routes.py $(SOLUTION_OUTPUT_2026_S40) | .venv/.installed
+	cd Scripts && ../$(PYTHON) output_routes.py "2026 Stoneleigh 40"
+	cd ..
+
+MAPS_2025_STAMP := Output/2025/Maps/.generated
+MAPS_2026_STAMP := Output/2026/Maps/.generated
+MAPS_2026_S40_STAMP := Output/2026\ Stoneleigh\ 40/Maps/.generated
+
+$(MAPS_2025_STAMP): Scripts/make_map.py $(STYLE_OUTPUT) $(SOLUTION_OUTPUT_2025) | .venv/.installed
+	cd Scripts && ../$(PYTHON) make_map.py "2025"
+	touch $@
+	cd ..
+
+$(MAPS_2026_STAMP): Scripts/make_map.py $(STYLE_OUTPUT) $(SOLUTION_OUTPUT_2026) | .venv/.installed
+	cd Scripts && ../$(PYTHON) make_map.py "2026"
+	touch $@
+	cd ..
+
+$(MAPS_2026_S40_STAMP): Scripts/make_map.py $(STYLE_OUTPUT) $(SOLUTION_OUTPUT_2026_S40) | .venv/.installed
+	cd Scripts && ../$(PYTHON) make_map.py "2026 Stoneleigh 40"
+	touch $@
+	cd ..
 
 # ----------------------------------------------------------------------
 # LaTeX
@@ -105,42 +195,58 @@ $(ROUTES_2026_OUTPUT): Scripts/output_routes.py $(SETUP_OUTPUT) | .venv/.install
 
 PYTHON_OUTPUTS := \
 	$(STYLE_OUTPUT) \
-	$(SETUP_OUTPUT_2025) \
-	$(SETUP_OUTPUT_2026) \
+	$(SOLUTION_OUTPUT_2025) \
+	$(SOLUTION_OUTPUT_2026) \
+	$(SOLUTION_OUTPUT_2026_S40) \
 	$(ELEVATION_OUTPUT) \
 	$(PLACES_2025_OUTPUT) \
 	$(PLACES_2026_OUTPUT) \
+	$(PLACES_2026_S40_OUTPUT) \
 	$(GROUPS_2025_OUTPUT) \
 	$(GROUPS_2026_OUTPUT) \
+	$(GROUPS_2026_S40_OUTPUT) \
 	$(GROUP_PROPORTION_2025_OUTPUT) \
 	$(GROUP_PROPORTION_2026_OUTPUT) \
+	$(GROUP_PROPORTION_2026_S40_OUTPUT) \
 	$(ROUTES_2025_OUTPUT) \
-	$(ROUTES_2026_OUTPUT)
+	$(ROUTES_2026_OUTPUT) \
+	$(ROUTES_2026_S40_OUTPUT)
 
-$(PAPER): Essay/MonopolyRun.tex $(PYTHON_OUTPUTS)
+$(PAPER_DARK): Essay/MonopolyRun-Dark.tex $(PYTHON_OUTPUTS)
+	export TERM xterm
 	cd Essay && latexmk \
 		-lualatex \
 		-synctex=0 \
 		-interaction=nonstopmode \
 		-shell-escape \
-		MonopolyRun.tex
+		MonopolyRun-Dark.tex
+	mkdir -p Figures
+	cd ..
+
+$(PAPER_LIGHT): Essay/MonopolyRun-Light.tex $(PYTHON_OUTPUTS)
+	export TERM xterm
+	cd Essay && latexmk \
+		-lualatex \
+		-synctex=0 \
+		-interaction=nonstopmode \
+		-shell-escape \
+		MonopolyRun-Light.tex
+	mkdir -p Figures
+	cd ..
 
 # ----------------------------------------------------------------------
 # Convenience targets
 # ----------------------------------------------------------------------
 
+# Use if LaTeX is not installed and only the use of the python tool is desired.
+.PHONY: python
+python: $(PYTHON_OUTPUTS)
+
+# Use if zoomable and pannable maps are not desired.
 .PHONY: pdf
-pdf: $(PAPER)
+pdf: $(PAPER_DARK) $(PAPER_LIGHT)
 
-.PHONY: figures
-figures: $(PYTHON_OUTPUTS)
+# Does not include the LaTeX output.
+.PHONY: maps
+maps: $(MAPS_2025_STAMP) $(MAPS_2026_STAMP) $(MAPS_2026_S40_STAMP)
 
-.PHONY: clean
-clean:
-	cd Essay && latexmk -C MonopolyRun.tex
-	rm -f $(PYTHON_OUTPUTS)
-
-.PHONY: distclean
-distclean: clean
-	rm -rf .venv
-	rm -f .venv/.installed

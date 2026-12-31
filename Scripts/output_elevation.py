@@ -3,8 +3,6 @@ This script is used to produce a file containing the elevation map data
 that pgfplots can parse.
 """
 
-import os
-
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -30,7 +28,7 @@ elevation = elevation[y_indexes[:, None], x_indexes]
 rows = np.stack([xx, yy, elevation]).T
 rows = rows[::5, ::5, :]
 
-path = os.path.join(monopoly.base_output_path, "Elevation.csv")
+path = monopoly.base_output_path / "Elevation.csv"
 with open(path, "w+") as file:
     for row in rows:
         content = "\n".join([

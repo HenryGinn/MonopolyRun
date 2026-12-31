@@ -1,7 +1,7 @@
 \section{Formulating the Problem}
 \label{sec:FormulatingTheProblem}
 
-Our overarching strategy will be to find routes between each of the locations, determine how long it takes it traverse that route, and then use this data to construct an integer programming problem.
+Our overarching strategy will be to find routes between each of the locations, determine how long it takes to traverse that route, and then use this data to construct an integer programming problem.
 
 \subsection{How Long to Traverse a Route}
 \label{sec:HowLongToTraverseARoute}
@@ -25,9 +25,9 @@ Elevation is accounted for by applying a penalty or reward for each metre gained
 
 \begin{figure}[!htb]
 	\centering
-	\begin{tikzpicture}[alt={}]
+	\begin{tikzpicture}
 		\begin{axis}[
-			width=0.85\textwidth,
+			width=0.84\textwidth,
 			height=0.6\textwidth,
 			view={150}{50},
 			title={\Large Elevation of the local area},
@@ -62,23 +62,23 @@ Elevation is accounted for by applying a penalty or reward for each metre gained
 			mark=*,
 			mark size=3pt,
 			mark options={
-				fill=myblack,
+				fill=black,
 				draw opacity=0,
 			},
 			nodes near coords,
 			point meta=explicit symbolic,
 			every node near coord/.append style={
-				text=\AnnotationColour,
+				text=myblack,
 				anchor=south,
 				yshift=10pt,
 				font=\small,
 			},
 			]
 			coordinates {
-				(-0.266498254371903,51.3341806942966,54.5) [Metropolis]
-				(-0.254138798256645,51.3136360821819,130.5) [Epsom Downs]
-				(-0.228824848939616,51.3582945130086,50) [Nonsuch]
-				(-0.276186753014767,51.3560199564346,33.2) [Adventure Golf]
+				(-0.266498254371903,51.3341806942966,54.5) [\textcolor{black}{Metropolis}]
+				(-0.254138798256645,51.3136360821819,130.5) [\textcolor{myblack}{Epsom Downs}]
+				(-0.228824848939616,51.3582945130086,50) [\textcolor{black}{Nonsuch}]
+				(-0.276186753014767,51.3560199564346,33.2) [\textcolor{black}{Adventure Golf}]
 			};
 			
 		\end{axis}
@@ -99,9 +99,9 @@ In more detail, we aim to maximise or minimise $c_1 x_1 + c_2 x_2 + \dots + c_{n
 \subsection{Squares vs Places}
 \label{sec:SquaresVsPlaces}
 
-Our route is going to traverse a network which is comprised of vertices and edges, where each vertex represents a place that we may visit. We note that some squares can be attained by visiting any of multiple different places. We will need to distinguish between visiting a place and attaining a square. Let $v_i$ be an indicator for whether vertex $i$ is included in our route and let $s_k$ be an indicator for whether square $k$ has been attained.
+Our route is going to traverse a network comprised of vertices and edges, each vertex representing a place. As some squares can be attained by visiting any of multiple different places we need to distinguish between visiting a place and attaining a square. Let $v_i$ be an indicator for whether vertex~$i$ is included in our route and let $s_k$ be an indicator for whether square~$k$ has been attained.
 
-We want to encode the fact that a square can only be attained if at least one of the vertices that is associated with the square has been visited. If we did not do this then when we try to maximise the number of points, we will get a solution that claims all the points from visiting the squares without actually visiting any such vertices. We define $S_k^i$ as an indicator of whether square $k$ can be attained by visiting vertex $i$. We want $s_k$ to be be forced to be $0$ unless at least one of the associated $v_i$ is 1. One constraint for each square is needed and is given by~\eqref{eqn:SquaresWithMultipleVertices}. If all $v_i = 0$ where $S_k^i = 1$ and $s_k = 1$ then we would have $1 - 0 \cdot 1 - \dots - 0 \cdot 1 = 1 \le 0$ which is a violation of the constraint.
+We want to encode the fact that a square can only be attained if at least one of the vertices that is associated with the square has been visited. If we did not do this then when we try to maximise the number of points, we will get a solution that claims all the points from visiting the squares without actually visiting any such vertices. We define $S_k^i$ as an indicator of whether square~$k$ can be attained by visiting vertex~$i$. We want $s_k$ to be forced to be 0 unless at least one of the associated $v_i$ is 1. One constraint for each square is needed and is given by~\eqref{eqn:SquaresWithMultipleVertices}. If all $v_i = 0$ where $S_k^i = 1$ and $s_k = 1$ then we would have $1 - 0 \cdot 1 - \dots - 0 \cdot 1 = 1 \le 0$ which is a violation of the constraint.
 \begin{equation}
 	\sum_i s_k - S_k^i v_i \le 0
 	\label{eqn:SquaresWithMultipleVertices}
@@ -110,9 +110,9 @@ We want to encode the fact that a square can only be attained if at least one of
 \subsection{Group Indicators}
 \label{sec:GroupIndicators}
 
-We have a similar problem for the groups of squares. If all squares within a group are visited then those squares count for double points, so we need to keep track of whether a group has been attained or not. If we do not add constraints to encode this then the solution will falsely claim that all groups have been attained without attaining the necessary squares as this will give more points. Let $g_n$ be an indicator variable for whether all squares in group $n$ have been visited. As with the square indicators, we need to limit $g_n$ from being 1 unless a constraint is met for each $n$. Let $G_n^k$ be an indicator for whether square $k$ is part of group $n$.
+If all squares within a group are visited then those squares count for double points, so we need to keep track of whether a group has been attained or not. If we do not add constraints to encode this then the solution will falsely claim that all groups have been attained without attaining the necessary squares as this will give more points. Let $g_n$ be an indicator variable for whether all squares in group~$n$ have been visited. As with the square indicators, we need to limit $g_n$ from being 1 unless a constraint is met for each $n$. Let $G_n^k$ be an indicator for whether square $k$ is part of group $n$.
 
-A constraint for group $n$ is given in \eqref{eqn:GroupIndicatorVariables}. The first term is equal to the number of squares within group~$n$ when $g_n = 1$. This will break the constraint unless the second term can be made negative enough. The second term is minimised only when all such square indicator variables are 1. When this minimum is reached it will perfectly cancel out the first term and satisfy the constraint. If any of the square indicators associated with the group are 0 then the minimum will not be attained and the constraint will subsequently be broken.
+A constraint for group~$n$ is given in \eqref{eqn:GroupIndicatorVariables}. The first term is equal to the number of squares within group~$n$ when $g_n = 1$. This will break the constraint unless the second term can be made negative enough. The second term is minimised only when all such square indicator variables are 1. When this minimum is reached it will perfectly cancel out the first term and satisfy the constraint. If any of the square indicators associated with the group are 0 then the minimum will not be attained and the constraint will subsequently be broken.
 \begin{equation}
 	\left( \sum_k G_n^k \right) g_n - \sum_k s_k G_n^k \le 0
 	\label{eqn:GroupIndicatorVariables}
@@ -121,11 +121,11 @@ A constraint for group $n$ is given in \eqref{eqn:GroupIndicatorVariables}. The 
 \subsection{Restricting Route Length}
 \label{sec:RestrictingRouteLength}
 
-If no limit was given on how many edges could be traversed then the 70~minute rule would be broken. Let $e_{ij}$ be an indicator variable for whether the edge connecting vertex $i$ to the vertex $j$ is included. Each edge has a time cost associated with it which we will represent by $c_{ij}$ (we choose this to be number of seconds to traverse the edge, a dimensionless quantity). The time taken to run the route is the sum of the time taken for all traversed edges so this quantity can be given by $\sum_{i, j} e_{ij} c_{ij}$. If $e_{ij} = 0$ then the cost of of traversing that route is multiplied by $0$ so it is not included in the sum.
+If no limit was given on how many edges could be traversed then the 70~minute rule would be broken. Let $e_{ij}$ be an indicator variable for whether the edge connecting vertex~$i$ to the vertex~$j$ is included. Each edge has a time cost associated with it which we will represent by $c_{ij}$ (we choose this to be number of seconds to traverse the edge, a dimensionless quantity). The time taken to run the route is the sum of the time taken for all traversed edges so this quantity can be given by $\sum_{i, j} e_{ij} c_{ij}$. If $e_{ij} = 0$ then the cost of traversing that route is multiplied by $0$ so it is not included in the sum.
 
 It takes some amount of time to slow down, take a picture at a given place, and then accelerate again. This is assumed to add ten seconds to the time compared to if the runners continued past the place. We can account for this by adding a penalty for each vertex included in the solution. Combined with the edge costs, our route length constraint is given by~\eqref{eqn:TotalRouteLength}. Alternatively we could have added this cost to all edges, apart from those that finish at Metropolis\footnote{This exclusion is because the runners do not need to take a picture at the finish.}.
 \begin{equation}
-	\begin{bracealign}\underbrace{\left( \sum_{i, j} e_{ij} c_{ij} \right)}_\text{Cost of traversing edges} + \underbrace{\left( \sum_i 10v_i \right)}_\text{Cost of visting vertices}\end{bracealign} \le 60 \cdot 70 = 4200
+	\begin{bracealign}\underbrace{\left( \sum_{i, j} e_{ij} c_{ij} \right)}_\text{Cost of traversing edges} + \underbrace{\left( \sum_i 10v_i \right)}_\text{Cost of visiting vertices}\end{bracealign} \le 60 \cdot 70 = 4200
 	\label{eqn:TotalRouteLength}
 \end{equation}
 
@@ -134,7 +134,7 @@ It takes some amount of time to slow down, take a picture at a given place, and 
 
 We now consider what objective function we want. Naively we would maximise the total number of points achieved. While this would find a solution representing the best possible score, it may not be the shortest route with that score. A shorter route could potentially exist, but not so much shorter to make enough time to get more points. The problem is therefore solved in two parts.
 
-We first optimise for the number of points. Once we know how many points it is possible to obtain, we add a constraint that says the solution must achieve at least that many points. We know that this constraint will be able to be satisfied because we have already found such a solution. This time around however we can change the objective function to minimise the route distance. We note that it is entirely possible for this second solution to not just take a different route to the first solution, but also to visit different places. The objective functions for the first and second problem are given in~\eqref{eqn:ObjectiveFunctionPoints} and~\eqref{eqn:ObjectiveFunctionDistance} respectively.
+We first optimise for the number of points. Once we know how many points it is possible to obtain, we add a constraint that says the solution must achieve at least that many points. We know that this constraint will be satisfiable because we have already found such a solution. This time around however we can change the objective function to minimise the route distance. It is possible for this second solution to take a different route to the first solution, or even visit different places. The objective functions for the first and second problem are given in~\eqref{eqn:ObjectiveFunctionPoints} and~\eqref{eqn:ObjectiveFunctionDistance} respectively.
 \begin{subequations}
 	\begin{align}
 		\text{Maximise}& \quad \underbrace{\left( \sum_{n, k} G_k^n g_n \right)}_\text{Attaining Groups} + \underbrace{\left( \sum_{k, i} S_i^k s_k \right)}_\text{Attaining Squares}
